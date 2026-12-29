@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cartas para ti</title>
+<meta name="claude:search" content="Cartas cristianas con fecha para una relación a distancia. Cada sobre se abre solo cuando llega su día y trae un versículo y un mensaje de amor.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#e9edf7;--texto:#1d2745;--sobre:#fffdf8;--borde:#c9b98f;--sello:#8c2f45;--suave:#566083;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--fondo:#121a33;--texto:#f1ecdf;--sobre:#1e2848;--borde:#8d7b4c;--sello:#b0455e;--suave:#aab2d0;color-scheme:dark}}
+:root[data-theme=dark]{--fondo:#121a33;--texto:#f1ecdf;--sobre:#1e2848;--borde:#8d7b4c;--sello:#b0455e;--suave:#aab2d0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font:17px/1.7 Lora,Georgia,serif}
+main{max-width:34rem;margin:auto;padding:2.5rem 1.2rem}
+h1,h2{font-family:'Dancing Script',cursive;text-align:center;line-height:1.2;margin:0}
+h1{font-size:3rem}
+header p{text-align:center;color:var(--suave)}
+button{font:inherit;color:inherit;cursor:pointer}
+.sobre{display:flex;gap:1rem;align-items:center;width:100%;text-align:left;margin-top:.9rem;padding:1.1rem;background:var(--sobre);border:1px solid var(--borde);border-radius:4px}
+.sello{flex:none;width:3rem;height:3rem;border-radius:50%;background:var(--sello);color:#fff;display:grid;place-items:center;font-size:1.3rem}
+.cerrado .sello{background:transparent;border:2px dashed var(--borde);color:var(--suave)}
+.sobre small{display:block;color:var(--suave)}
+dialog{width:min(92vw,32rem);max-height:85vh;background:var(--sobre);color:var(--texto);border:1px solid var(--borde);border-radius:6px;padding:1.5rem}
+dialog::backdrop{background:#080c1ccc}
+blockquote{margin:1.2rem 0;text-align:center;font-style:italic;color:var(--suave)}
+#texto{white-space:pre-line}
+dialog button{display:block;margin:1rem auto 0;padding:.5rem 1.4rem;background:none;border:1px solid var(--borde);border-radius:99px}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Para ti, mi princesa</h1><p>Una para cada momento de 2027. Aunque estemos lejos, Dios está con los dos. Cada sobre se abre cuando llega su día.<br>Con cariño, Cristian Joaquín</p></header>
+<div id="lista"></div>
+</main>
+<dialog id="carta"><h2 id="titulo"></h2><blockquote id="verso"></blockquote><p id="texto"></p><button onclick="carta.close()">Cerrar carta</button></dialog>
+<script>
+// EDITA AQUÍ: [fecha, título, versículo, cita, mensaje]
+const cartas=[
+["2027-01-01","Un año en sus manos","Encomienda a Jehová tu camino, y espera en él; y él hará.","Salmos 37:5","Priscila, empiezo este año orando por ti y por nosotros. Quiero que Dios vaya delante de cada plan que hagamos."],
+["2027-02-14","El amor que espera","La caridad es sufrida, es benigna.","1 Corintios 13:4","Feliz día, Priscila. La distancia me está enseñando a quererte con paciencia y respeto, a tu ritmo y en el tiempo de Dios."],
+["2027-03-01","Cuando me extrañes","Atalaye Jehová entre mí y entre ti, cuando nos apartáremos el uno del otro.","Génesis 31:49","Cuando no pueda abrazarte, recuerda que el mismo Dios nos está mirando y cuidando a los dos."],
+["2027-04-03","Feliz cumpleaños, Priscila","Jehová te bendiga, y te guarde.","Números 6:24","Hoy celebro que Priscila Abigail existe. Le doy gracias a Dios por tu vida y le pido que este nuevo año te llene de paz, salud y alegría. Ojalá pudiera darte un abrazo hoy."],
+["2027-05-01","Doy gracias por ti","Doy gracias a mi Dios en toda memoria de vosotros.","Filipenses 1:3","Cada vez que pienso en ti le doy gracias a Dios. Tu risa y tu fe son regalos para mí."],
+["2027-06-01","Tus planes","Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal.","Jeremías 29:11","No tienes que tener todo resuelto. Dios piensa en ti con amor, y yo estoy a tu lado apoyándote."],
+["2027-06-22","Mi cumpleaños","Este es el día que hizo Jehová: nos gozaremos y alegraremos en él.","Salmos 118:24","Hoy cumplo años y quise que el regalo fuera para ti: decirte que conocerte es una de las cosas que más le agradezco a Dios."],
+["2027-07-01","Muchas aguas","Las muchas aguas no podrán apagar el amor, ni lo ahogarán los ríos.","Cantares 8:7","Ya pasó medio año. Ni los kilómetros ni los días han apagado lo que siento por ti."],
+["2027-08-01","Nuevas fuerzas","Mas los que esperan a Jehová tendrán nuevas fuerzas.","Isaías 40:31","Si estás cansada, descansa en Él. Yo te animo desde aquí, siempre."],
+["2027-09-01","Tres cuerdas","Cordón de tres dobleces no presto se rompe.","Eclesiastés 4:12","Tú, yo y Dios en el centro. Así quiero construir lo nuestro."],
+["2027-10-04","Dos años hablando","Todas las cosas tienen su tiempo.","Eclesiastés 3:1","Un 4 de octubre de 2025 empezamos a hablar. Han pasado dos años y sigo dando gracias por aquel día. Lo que venga, quiero ponerlo en manos de Dios."],
+["2027-11-01","Gratitud","Dad gracias en todo.","1 Tesalonicenses 5:18","Gracias por quedarte, por las llamadas, por la paciencia y por orar conmigo."],
+["2027-12-25","Nuestra Navidad","Gloria en las alturas a Dios, y en la tierra paz.","Lucas 2:14","Feliz Navidad, mi amor. El mejor regalo de Dios fue Jesús, y uno muy bonito para mí ha sido conocerte. Te quiero mucho."]];
+const hoy=new Date();
+for(const [f,t,v,c,m] of cartas){
+  const d=new Date(f+"T00:00"),abierta=hoy>=d;
+  const dia=d.toLocaleDateString("es",{day:"numeric",month:"long",year:"numeric"});
+  const b=document.createElement("button");
+  b.className="sobre"+(abierta?"":" cerrado");
+  b.innerHTML=`<span class="sello">${abierta?"✝":"🔒"}</span><span><span></span><small>${abierta?"Toca para abrir":"Se abre el "+dia}</small></span>`;
+  b.lastChild.firstChild.textContent=abierta?t:"Carta sellada";
+  b.onclick=()=>{
+    if(!abierta){b.querySelector("small").textContent="Todavía no. Espera al "+dia;return}
+    titulo.textContent=t;verso.textContent=`“${v}” (${c})`;texto.textContent=m;carta.showModal();
+  };
+  lista.append(b);
+}
+</script>
+</body>
+</html>
